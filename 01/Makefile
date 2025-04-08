@@ -1,6 +1,6 @@
-# Makefile Exercise Sheet 01 
+# Makefile Exercise Sheet 01
 #
-# This is the Makefile for the first exercise sheet. 
+# This is the Makefile for the first exercise sheet.
 #
 # Lines beginning with a "#" are comments.
 # All characters after this are ignored by the program make.
@@ -12,7 +12,7 @@ CFLAGS = -std=c11 -D_GNU_SOURCE -Og -g -W -Wall -Wno-unused-parameter \
 
 .PHONY: all clean distclean test
 
-BINARIES := helloworld callby splitfile 
+BINARIES := helloworld callby splitfile
 
 # The following expression describes a rule:
 # - the part left of the colon describes a "target"
@@ -21,7 +21,7 @@ BINARIES := helloworld callby splitfile
 #
 # The first rule will be executed per default if no other rule is explicitly called:
 # all programs shall be built.
-all: $(BINARIES) 
+all: $(BINARIES)
 
 # Instruction on how the target shall be built.
 # Variables in $(variablename) are replaced appropriately.
@@ -38,11 +38,11 @@ splitfile: src/splitfile.c
 
 # Clean-up rule: delete all binary files.
 clean:
-	@rm -f $(BINARIES) 
+	@rm -f $(BINARIES)
 
 distclean: clean
 
-test: $(BINARIES) 
+test: $(BINARIES)
 	@python3 ./tests/test_helloworld.py
 	@python3 ./tests/test_callby.py
 	@python3 ./tests/test_splitfile.py

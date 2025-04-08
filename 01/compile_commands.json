@@ -1,0 +1,68 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-c",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-Og",
+      "-g",
+      "-W",
+      "-Wall",
+      "-Wno-unused-parameter",
+      "-Werror=implicit-function-declaration",
+      "-Wfatal-errors",
+      "-pthread",
+      "-o",
+      "helloworld",
+      "src/helloworld.c"
+    ],
+    "directory": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01",
+    "file": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/src/helloworld.c",
+    "output": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/helloworld"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-c",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-Og",
+      "-g",
+      "-W",
+      "-Wall",
+      "-Wno-unused-parameter",
+      "-Werror=implicit-function-declaration",
+      "-Wfatal-errors",
+      "-pthread",
+      "-o",
+      "callby",
+      "src/callby.c"
+    ],
+    "directory": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01",
+    "file": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/src/callby.c",
+    "output": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/callby"
+  },
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-c",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-Og",
+      "-g",
+      "-W",
+      "-Wall",
+      "-Wno-unused-parameter",
+      "-Werror=implicit-function-declaration",
+      "-Wfatal-errors",
+      "-pthread",
+      "-o",
+      "splitfile",
+      "src/splitfile.c"
+    ],
+    "directory": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01",
+    "file": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/src/splitfile.c",
+    "output": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/splitfile"
+  }
+]

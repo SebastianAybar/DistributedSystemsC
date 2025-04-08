@@ -1,13 +1,14 @@
 Results Sheet 1
 
-Name: FIXME                         Your points -------------.
+Name: Aybar
+                                    Your points -------------.
                                     possible points  ----.    \
                                                           \    \
                                                            v    v
 1.2  Work with the repository
      Add a file to the repository                          1 /  0
      Update the README.md                                  1 /  0
-     
+
 
 1.3  helloworld.c
      Print "Hello World!" to stdout                        1 /  0
@@ -29,7 +30,7 @@ Deductions for compiler warnings                          -1 /  0
 Deductions for bad readability                            -1 /  0
 Deductions for bad commit messages                        -1 /  0
 
-Total points:                                             10 /  0 
+Total points:                                             10 /  0
 
 Compiler warning:
 
