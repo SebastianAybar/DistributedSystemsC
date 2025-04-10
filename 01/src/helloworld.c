@@ -4,6 +4,6 @@
 
 int main(int argc, char *argv[])
 {
-    printf("World!\n");
+    printf("Hello World!\n");
 	return EXIT_SUCCESS;
 }
