@@ -1,4 +1,4 @@
-Distributed Systems Exercises
+﻿Distributed Systems Exercises
 =============================
 
 Sheet 1 -- Introduction 
@@ -23,6 +23,7 @@ Directory structure
 
 - **concatendated.txt**: Concatenated text that should be split (used for testing)
 - **splitfile.txt**: Text that is already split (for testing)
+- **new_File.txt**: just a testfile
 
 Hints
 -----
