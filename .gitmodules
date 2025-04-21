@@ -1,0 +1,3 @@
+[submodule "02/libsrc"]
+	path = 02/libsrc
+	url = https://gitlab.informatik.fb2.frankfurt-university.de/hahm/room-management-library.git

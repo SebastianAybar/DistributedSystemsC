@@ -1,0 +1,26 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-std=c11",
+      "-D_GNU_SOURCE",
+      "-Og",
+      "-g",
+      "-W",
+      "-Wall",
+      "-Wno-unused-parameter",
+      "-Werror=implicit-function-declaration",
+      "-Wfatal-errors",
+      "-pthread",
+      "-Iinclude",
+      "-Ilibsrc/include",
+      "-c",
+      "-o",
+      "src/bookmyroom.o",
+      "src/bookmyroom.c"
+    ],
+    "directory": ".",
+    "file": "./src/bookmyroom.c",
+    "output": "./src/bookmyroom.o"
+  }
+]
