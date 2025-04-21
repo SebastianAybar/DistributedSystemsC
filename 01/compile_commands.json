@@ -17,9 +17,9 @@
       "helloworld",
       "src/helloworld.c"
     ],
-    "directory": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01",
-    "file": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/src/helloworld.c",
-    "output": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/helloworld"
+    "directory": ".",
+    "file": "./src/helloworld.c",
+    "output": "./helloworld"
   },
   {
     "arguments": [
@@ -39,9 +39,9 @@
       "callby",
       "src/callby.c"
     ],
-    "directory": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01",
-    "file": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/src/callby.c",
-    "output": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/callby"
+    "directory": ".",
+    "file": "./src/callby.c",
+    "output": "./callby"
   },
   {
     "arguments": [
@@ -61,8 +61,8 @@
       "splitfile",
       "src/splitfile.c"
     ],
-    "directory": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01",
-    "file": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/src/splitfile.c",
-    "output": "/home/oleg/git/teach_ng/dissys/ss25/exercises/code/templates/01/splitfile"
+    "directory": ".",
+    "file": "./src/splitfile.c",
+    "output": "./splitfile"
   }
 ]
