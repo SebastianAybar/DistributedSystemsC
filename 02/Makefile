@@ -7,6 +7,7 @@ CFLAGS = -std=c11 -D_GNU_SOURCE -Og -g -W -Wall -Wno-unused-parameter \
 
 LDLIBS=-Llibsrc -lroomman
 LIB=libsrc/libroomman.a
+# LIB=libsrc/include
 
 # compile all .c files found in src directory
 FILES=$(shell find src -name '*.c')
