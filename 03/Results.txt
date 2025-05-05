@@ -1,0 +1,45 @@
+Results Sheet 3
+
+Name: FIXME
+                                    Your points -------------.
+                                    possible points  ----.    \
+                                                          \    \
+                                                           v    v
+
+1    General
+     Print qualified error messages                        1 /  0
+
+2    Socket functionality
+     Start a TCP server                                    2 /  0
+     Handle requests                                       3 /  0
+     Send responses                                        3 /  0
+     Convert between host and network byte order           3 /  0
+     Basic protocol logic                                  5 /  0
+     Return correct error messages                         2 /  0
+
+3    Handle RPC calls
+     Init library RPC                                      1 /  0
+     Handle create RPC                                     1 /  0
+     Handle delete RPC                                     1 /  0
+     Handle update RPC                                     3 /  0
+     Handle lookup RPC                                     1 /  0
+     Handle readentry RPC                                  2 /  0
+     Handle directory RPC                                  2 /  0
+
+
+Deductions for missing return code handling               -3 /  0
+Deductions for compiler warnings                          -3 /  0
+Deductions for bad readability                            -3 /  0
+Deductions for bad commit messages                        -3 /  0
+
+
+Bonus points:                                             10 /  0
+Total points:                                             20 /  0
+
+Compiler warning:
+
+Return code handling:
+
+Coding-Style:
+
+Commit messages:

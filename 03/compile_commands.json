@@ -1,0 +1,21 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-g",
+      "-Iinclude",
+      "-Ilibsrc/include",
+      "-Wall",
+      "-Werror",
+      "-D_XOPEN_SOURCE",
+      "-D_DEFAULT_SOURCE",
+      "-c",
+      "-o",
+      "src/roommanrpc.o",
+      "src/roommanrpc.c"
+    ],
+    "directory": "./",
+    "file": "./src/roommanrpc.c",
+    "output": "./src/roommanrpc.o"
+  }
+]
