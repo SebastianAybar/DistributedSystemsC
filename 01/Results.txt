@@ -6,34 +6,47 @@ Name: Aybar
                                                           \    \
                                                            v    v
 1.2  Work with the repository
-     Add a file to the repository                          1 /  0
-     Update the README.md                                  1 /  0
+     Add a file to the repository                          1 /  1
+     Update the README.md                                  1 /  1
 
 
 1.3  helloworld.c
-     Print "Hello World!" to stdout                        1 /  0
+     Print "Hello World!" to stdout                        1 /  1
      Have a diff without removed lines                     1 /  0
 
 1.4  callby.c
-     Read arguments from command line                      1 /  0
-     Convert string into integer                           1 /  0
-     Function that is called by value                      1 /  0
-     Function that is called by reference                  1 /  0
+     Read arguments from command line                      1 /  1
+     Convert string into integer                           1 /  1
+     Function that is called by value                      1 /  1
+     Function that is called by reference                  1 /  1
 
 1.5  splitfile.c
-     Use open(), read(), and write() for file access       1 /  0
-     Split the input file into chunks of 8 characters      1 /  0
+     Use open(), read(), and write() for file access       1 /  1
+     Split the input file into chunks of 8 characters      1 /  1
 
 
-Deductions for missing return code handling               -1 /  0
+Deductions for missing return code handling               -1 / -0.5
 Deductions for compiler warnings                          -1 /  0
 Deductions for bad readability                            -1 /  0
 Deductions for bad commit messages                        -1 /  0
 
-Total points:                                             10 /  0
+Total points:                                             10 /  8.5
+
+Your code for splitfile.c is unnecessary complicated. No need for malloc() here.
 
 Compiler warning:
 
+* okay
+
 Return code handling:
 
+* You're not checking the actual read bytes by fread() and one of the two
+  malloc() calls is not checked correctly.
+
 Coding-Style:
+
+* Try to stay consistent with your naming scheme (camelCase vs. snake_case)
+
+Commit messages:
+
+* Try to make your commit messages more informative.
