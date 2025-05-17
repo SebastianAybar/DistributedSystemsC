@@ -60,7 +60,27 @@ static void rtfm(char* argv[])
 int start_server(char *ipaddr, unsigned long port)
 {
     // setup socket
-    // ...
+    int server_fd = socket(AF_INET, SOCK_STREAM, 0) /*create socket with IPV4 and TCP*/ 
+    {
+        if (server_fd < 0)
+        {
+            perror("socket failed\n");
+            exit(EXIT_FAILURE);
+        }
+    }
+
+    int opt_value = 1;
+    int result = setsockopt(server_fd, // socket
+                            SOL_SOCKET, //generell Socket Options
+                            SO_REUSEADDR, // for reusing the adress directly after it's free again 
+                            &opt_value, // option value, 1 for activating reuse of adress
+                            sizeof(opt_value)); // just to know how much bytes to read for opt_value
+    if (result < 0) // setsockopt returns 0 for success and -1 for failure
+    {
+        perror("setsockopt failed");
+        exit(EXIT_FAILURE);
+    }
+
 
     // bind socket
     // ...
