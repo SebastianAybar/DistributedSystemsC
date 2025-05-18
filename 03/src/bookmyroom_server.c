@@ -69,8 +69,8 @@ void handle_client(int client_fd)
     }
 
     //  - parse header information
-    // uint8_t version = buffer[0];
-    // uint8_t flags = buffer[1];
+    uint8_t version = buffer[0];
+    uint8_t flags = buffer[1];
     uint16_t msg_id = (buffer[2] << 8) | buffer[3];  // Big Endian
     uint16_t payload_len = (buffer[4] << 8) | buffer[5];
     uint16_t rpc_call_id = (buffer[6] << 8) | buffer[7];
