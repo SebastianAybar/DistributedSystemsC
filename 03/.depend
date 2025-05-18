@@ -1,0 +1,7 @@
+marshalling.o: src/marshalling.c include/marshalling.h
+roommanrpc.o: src/roommanrpc.c libsrc/include/roomman.h \
+ libsrc/include/roommanprotocol.h include/roommanrpc.h \
+ include/marshalling.h
+bookmyroom_server.o: src/bookmyroom_server.c \
+ libsrc/include/roommanprotocol.h include/roommanrpc.h \
+ libsrc/include/roomman.h

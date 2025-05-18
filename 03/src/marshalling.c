@@ -50,7 +50,9 @@ int rpc_decode_int16(uint8_t* buffer, int16_t* data)
 
 int rpc_decode_uint16(uint8_t* buffer, uint16_t* data)
 {
-	return 0;
+	// Big Endian (Network Byte Order) convert to uint16_t
+    *data = (buffer[0] << 8) | buffer[1];
+    return 2; // # read Bytes
 }
 
 int rpc_decode_int32(uint8_t* buffer, int32_t* data)

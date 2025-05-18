@@ -39,7 +39,7 @@
  * NOTE: Usage @c debug((<printf-params>)); i.e. use @e two brackets
  *       to enclose the printf parameter list!
  */
-#ifdef EBUG
+#ifdef DEBUG
 #define debug(x) do { printf x ; fflush(stdout);  } while (0)
 #else
 #define debug(x)
@@ -57,52 +57,160 @@ static void rtfm(char* argv[])
     printf("     -h {<IP address>}              - IP address to run the server on (default: 127.0.0.1\n");
 }
 
-int start_server(char *ipaddr, unsigned long port)
+void handle_client(int client_fd)
 {
-    // setup socket
-    int server_fd = socket(AF_INET, SOCK_STREAM, 0) /*create socket with IPV4 and TCP*/ 
-    {
-        if (server_fd < 0)
-        {
-            perror("socket failed\n");
-            exit(EXIT_FAILURE);
+    //  - receive header
+    uint8_t buffer[1024];  // buffer for header and payload
+    
+    ssize_t bytes_read = read(client_fd, buffer, ROOMMAN_RPC_PROT_HEADER_SIZE);
+    if (bytes_read != ROOMMAN_RPC_PROT_HEADER_SIZE) {
+        perror("read Header failed");
+        return;
+    }
+
+    //  - parse header information
+    // uint8_t version = buffer[0];
+    // uint8_t flags = buffer[1];
+    uint16_t msg_id = (buffer[2] << 8) | buffer[3];  // Big Endian
+    uint16_t payload_len = (buffer[4] << 8) | buffer[5];
+    uint16_t rpc_call_id = (buffer[6] << 8) | buffer[7];
+
+    printf("RPC-Aufruf: ID=%d, Payload-Länge=%d\n", rpc_call_id, payload_len);
+
+    //  - parse payload (function parameters)
+    if (payload_len > 0) {
+        bytes_read = read(client_fd, buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, payload_len);
+        if (bytes_read != payload_len) {
+            perror("read payload failed");
+            return;
         }
     }
 
+    //  - prepare and send response
+    int response_size = 0;
+    uint8_t response[1024]; 
+
+    switch (rpc_call_id) 
+    {
+        case ROOMMAN_RPC_FUNCID_INIT:
+            response_size = rpc_call_handle_init(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            break;
+        case ROOMMAN_RPC_FUNCID_CREATE:
+            response_size = rpc_call_handle_create(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            break;
+        case ROOMMAN_RPC_FUNCID_DELETE:
+            response_size = rpc_call_handle_delete(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            break;
+        case ROOMMAN_RPC_FUNCID_UPDATE:
+            response_size = rpc_call_handle_update(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            break;
+        case ROOMMAN_RPC_FUNCID_LOOKUP:
+            response_size = rpc_call_handle_lookup(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            break;
+        case ROOMMAN_RPC_FUNCID_READENTRY:
+            response_size = rpc_call_handle_readentry(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            break;
+        case ROOMMAN_RPC_FUNCID_DIRECTORY:
+            response_size = rpc_call_handle_directory(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            break;
+        default:
+            printf("Unbekannte RPC-Funktions-ID: %d\n", rpc_call_id);
+            return;
+    }
+
+    if (response_size > 0)
+    {
+        ssize_t bytes_written = write(client_fd, response, response_size);
+        if (bytes_written != response_size) {
+            perror("write Request failed");
+        }
+    }
+
+
+}
+
+int start_server(char *ipaddr, unsigned long port)
+{
+    // ------------- setup socket ------------
+    int server_fd = socket(AF_INET, SOCK_STREAM, 0); //create socket with IPV4 and TCP
+    if (server_fd < 0)
+    {
+        perror("socket failed\n");
+        exit(EXIT_FAILURE);
+    }
+
     int opt_value = 1;
-    int result = setsockopt(server_fd, // socket
-                            SOL_SOCKET, //generell Socket Options
-                            SO_REUSEADDR, // for reusing the adress directly after it's free again 
-                            &opt_value, // option value, 1 for activating reuse of adress
-                            sizeof(opt_value)); // just to know how much bytes to read for opt_value
-    if (result < 0) // setsockopt returns 0 for success and -1 for failure
+    int result_setsocket = setsockopt(server_fd, // socket
+                           SOL_SOCKET, //generell Socket Options
+                           SO_REUSEADDR, // for reusing the adress directly after it's free again 
+                           &opt_value, // option value, 1 for activating reuse of adress
+                           sizeof(opt_value)); // just to know how much bytes to read for opt_value
+    if (result_setsocket < 0) // setsockopt returns 0 for success and -1 for failure
     {
         perror("setsockopt failed");
         exit(EXIT_FAILURE);
     }
 
 
-    // bind socket
-    // ...
 
-    // listen for connections
-    // ...
+    // ------------- bind socket ---------------
+    // bin() braucht eine 
+    struct sockaddr_in address;
+    address.sin_family = AF_INET;
+    address.sin_port = htons(port);
+    address.sin_addr.s_addr = inet_addr(ipaddr);
 
-    // loop for new connections
+
+    int result_bind_socket = bind(server_fd, (struct sockaddr*)&address, sizeof(address));
+    if (result_bind_socket < 0) 
+    {
+        perror("bind failed");
+        exit(EXIT_FAILURE);
+    }
+    
+
+    // ------------- listen ---------------
+    int result_listen = listen(server_fd, 5);
+    if (result_listen < 0)
+    {
+        perror("listen failed");
+        exit(EXIT_FAILURE);
+    }
+
+
+    // -------- loop for new connections --------------
     while (1) {
         // accept client request
+        struct sockaddr_in client_addr;
+        socklen_t client_addr_len = sizeof(client_addr);
+        // accept the queued requests from server_fd and writes automtically the client data in client_addr
+        int client_fd = accept(server_fd, (struct sockaddr*)&client_addr, &client_addr_len);
+    
+        if (client_fd < 0) {
+            perror("accept failed");
+            continue;  // try again
+        }
 
+        // print Client-IP
+        char client_ip[INET_ADDRSTRLEN];
+        inet_ntop(AF_INET, &client_addr.sin_addr, client_ip, INET_ADDRSTRLEN);
+        printf("Neuer Client verbunden: %s:%d\n", client_ip, ntohs(client_addr.sin_port));
+     
         // handle client request in a loop (until client terminates):
+        handle_client(client_fd);
         //  - receive header
         //  - parse header information
         //  - parse payload (function parameters)
         //  - prepare and send response
 
+        close(client_fd);
     }
 
-    // close socket
+    close(server_fd);
+
     return 0;
 }
+
 
 /**
  * @brief Main program
@@ -110,7 +218,7 @@ int start_server(char *ipaddr, unsigned long port)
 int main(int argc, char* argv[])
 {
     // Default hostname and Port
-    unsigned long  port = DEFAULT_PORT;
+    unsigned long port = DEFAULT_PORT;
     char *ipaddr = DEFAULT_HOST;
     char option;
     char *end;
