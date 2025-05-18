@@ -389,7 +389,7 @@ class RoommanClient:
             building = data[2:34].decode("ASCII")
             room = data[34:66].decode("ASCII")
             capacity = RoommanClient.int_from_byte(data[66:68])
-            reserved_for = RoommanClient.int_from_byte(data[68:70])
+            reserved_for = RoommanClient.int_from_byte(data[68:72])
             outparams = (building, room, capacity, reserved_for)
         elif rpcid == ROOMMAN_RPC_FUNCID_DIRECTORY:
             fdptr = RoommanClient.int_from_byte(data[2:6])
