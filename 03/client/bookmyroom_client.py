@@ -28,7 +28,7 @@ def create_room(rmc, buildingname, roomname, max_persons):
     except ValueError as e:
         print(f"Room creation failed: {e}")
         sys.exit()
-    result, _, roomid, ec = rmc.handle_response(msg, rpc_id)
+    result, roomid, _, ec = rmc.handle_response(msg, rpc_id)
     if result:
         print(f"Room with ID {roomid} created")
     else:
