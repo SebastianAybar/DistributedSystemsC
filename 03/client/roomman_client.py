@@ -273,7 +273,7 @@ class RoommanClient:
         success, _, outparams, _ = \
                 self.handle_response(msgid, ROOMMAN_RPC_FUNCID_READENTRY)
         if success:
-            if len(outparams) != 5:
+            if len(outparams) != 4:
                 raise ValueError("Invalid response to readentry call")
 
             roominfo = {}
@@ -388,10 +388,9 @@ class RoommanClient:
         if rpcid == ROOMMAN_RPC_FUNCID_READENTRY:
             building = data[2:34].decode("ASCII")
             room = data[34:66].decode("ASCII")
-            occupied = RoommanClient.int_from_byte(data[66:68])
-            capacity = RoommanClient.int_from_byte(data[68:70])
-            reserved_by = data[70:102].decode("ASCII")
-            outparams = (building, room, occupied, capacity, reserved_by)
+            capacity = RoommanClient.int_from_byte(data[66:68])
+            reserved_for = RoommanClient.int_from_byte(data[68:70])
+            outparams = (building, room, capacity, reserved_for)
         elif rpcid == ROOMMAN_RPC_FUNCID_DIRECTORY:
             fdptr = RoommanClient.int_from_byte(data[2:6])
             rid = self.__parse_roomid(data[6:10])
@@ -417,7 +416,7 @@ class RoommanClient:
             retval, outparams = self.__parse_data(data[8:], rpcid)
         error_code = None
         if not success:
-            error_code = RoommanClient.int_from_byte(data[8:10], sign=True)
+            error_code = RoommanClient.int_from_byte(data[8:12], sign=True)
             self.logger.debug("Got error code %d", error_code)
         self.logger.debug(f"Received {data!r}")
         return success, retval, outparams, error_code
