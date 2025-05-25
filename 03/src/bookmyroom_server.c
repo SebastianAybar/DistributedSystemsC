@@ -75,11 +75,11 @@ void handle_client(int client_fd)
     uint16_t payload_len = (buffer[4] << 8) | buffer[5];
     uint16_t rpc_call_id = (buffer[6] << 8) | buffer[7];
 
-    printf("RPC-Aufruf: ID=%d, Payload-Länge=%d\n", rpc_call_id, payload_len);
+    printf("version: %d\nflags: %d\nmsg_id: %d\npayload_len: %d\nrpc_call_id: %d\n", version, flags, msg_id, payload_len, rpc_call_id);
 
     //  - parse payload (function parameters)
     if (payload_len > 0) {
-        bytes_read = read(client_fd, buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, payload_len);
+        bytes_read = read(client_fd, &buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], payload_len);
         if (bytes_read != payload_len) {
             perror("read payload failed");
             return;
@@ -93,25 +93,25 @@ void handle_client(int client_fd)
     switch (rpc_call_id) 
     {
         case ROOMMAN_RPC_FUNCID_INIT:
-            response_size = rpc_call_handle_init(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            response_size = rpc_call_handle_init(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
             break;
         case ROOMMAN_RPC_FUNCID_CREATE:
-            response_size = rpc_call_handle_create(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            response_size = rpc_call_handle_create(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
             break;
         case ROOMMAN_RPC_FUNCID_DELETE:
-            response_size = rpc_call_handle_delete(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            response_size = rpc_call_handle_delete(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
             break;
         case ROOMMAN_RPC_FUNCID_UPDATE:
-            response_size = rpc_call_handle_update(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            response_size = rpc_call_handle_update(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
             break;
         case ROOMMAN_RPC_FUNCID_LOOKUP:
-            response_size = rpc_call_handle_lookup(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            response_size = rpc_call_handle_lookup(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
             break;
         case ROOMMAN_RPC_FUNCID_READENTRY:
-            response_size = rpc_call_handle_readentry(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            response_size = rpc_call_handle_readentry(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
             break;
         case ROOMMAN_RPC_FUNCID_DIRECTORY:
-            response_size = rpc_call_handle_directory(buffer + ROOMMAN_RPC_PROT_HEADER_SIZE, msg_id);
+            response_size = rpc_call_handle_directory(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
             break;
         default:
             printf("Unbekannte RPC-Funktions-ID: %d\n", rpc_call_id);
@@ -154,7 +154,7 @@ int start_server(char *ipaddr, unsigned long port)
 
 
     // ------------- bind socket ---------------
-    // bin() braucht eine 
+    // bind() braucht eine Adresse eines Sockets
     struct sockaddr_in address;
     address.sin_family = AF_INET;
     address.sin_port = htons(port);

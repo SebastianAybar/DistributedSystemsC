@@ -353,7 +353,7 @@ class RoommanClient:
         :returns True if the error flag is not set, False otherwise.
         """
         success = True
-        if data[0] != ROOMMAN_VERSION:
+        if data[0] & 0xFF != ROOMMAN_VERSION:
             raise ValueError("Received invalid response (Version field)")
         if (data[1] & 0x01) != 0x01:
             raise ValueError("Received invalid response (Response flag not set)")
