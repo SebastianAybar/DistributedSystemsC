@@ -61,12 +61,27 @@ void handle_client(int client_fd)
 {
     //  - receive header
     uint8_t buffer[1024];  // buffer for header and payload
+
+    printf("buffer deklariert: ");
+    for (int i = 0; i <= 50; i++) {
+        printf("%d, ", buffer[i]);
+    }
+    printf("\n");
+    printf("\n");
     
     ssize_t bytes_read = read(client_fd, buffer, ROOMMAN_RPC_PROT_HEADER_SIZE);
     if (bytes_read != ROOMMAN_RPC_PROT_HEADER_SIZE) {
         perror("read Header failed");
         return;
     }
+
+    // header is in buffer now
+    printf("buffer nach dem header eingelesen wurde: ");
+    for (int i = 0; i <= 50; i++) {
+        printf("%d, ", buffer[i]);
+    }
+    printf("\n");
+    printf("\n");
 
     //  - parse header information
     uint8_t version = buffer[0];
@@ -76,6 +91,8 @@ void handle_client(int client_fd)
     uint16_t rpc_call_id = (buffer[6] << 8) | buffer[7];
 
     printf("version: %d\nflags: %d\nmsg_id: %d\npayload_len: %d\nrpc_call_id: %d\n", version, flags, msg_id, payload_len, rpc_call_id);
+    printf("\n");
+    printf("\n");
 
     //  - parse payload (function parameters)
     if (payload_len > 0) {
@@ -86,47 +103,42 @@ void handle_client(int client_fd)
         }
     }
 
-    //  - prepare and send response
-    int response_size = 0;
-    uint8_t response[1024]; 
+    // payload as well in the buffer now
+    printf("buffer mit header und payload: ");
+    for (int i = 0; i <= 50 +  payload_len; i++) {
+        printf("%d, ", buffer[i]);
+    }
+    printf("\n");
+    printf("\n");
 
+
+
+    //  - prepare and send response
+    uint8_t response[1024];
+    int response_size = 0;
+    
     switch (rpc_call_id) 
     {
         case ROOMMAN_RPC_FUNCID_INIT:
-            response_size = rpc_call_handle_init(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
+            response_size = rpc_call_handle_init(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
             break;
         case ROOMMAN_RPC_FUNCID_CREATE:
-            response_size = rpc_call_handle_create(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
-            break;
-        case ROOMMAN_RPC_FUNCID_DELETE:
-            response_size = rpc_call_handle_delete(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
-            break;
-        case ROOMMAN_RPC_FUNCID_UPDATE:
-            response_size = rpc_call_handle_update(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
-            break;
-        case ROOMMAN_RPC_FUNCID_LOOKUP:
-            response_size = rpc_call_handle_lookup(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
-            break;
-        case ROOMMAN_RPC_FUNCID_READENTRY:
-            response_size = rpc_call_handle_readentry(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
-            break;
-        case ROOMMAN_RPC_FUNCID_DIRECTORY:
-            response_size = rpc_call_handle_directory(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id);
+            response_size = rpc_call_handle_create(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
             break;
         default:
             printf("Unbekannte RPC-Funktions-ID: %d\n", rpc_call_id);
             return;
     }
 
-    if (response_size > 0)
-    {
-        ssize_t bytes_written = write(client_fd, response, response_size);
-        if (bytes_written != response_size) {
-            perror("write Request failed");
-        }
+    printf("Sending response (%d bytes): ", response_size);
+    for (int i = 0; i < response_size; i++) {
+        printf("%02X ", response[i]);
     }
+    printf("\n");
 
-
+    if (response_size > 0) {
+        write(client_fd, response, response_size);
+    }
 }
 
 int start_server(char *ipaddr, unsigned long port)
@@ -194,7 +206,10 @@ int start_server(char *ipaddr, unsigned long port)
         // print Client-IP
         char client_ip[INET_ADDRSTRLEN];
         inet_ntop(AF_INET, &client_addr.sin_addr, client_ip, INET_ADDRSTRLEN);
+        printf("\n");
         printf("Neuer Client verbunden: %s:%d\n", client_ip, ntohs(client_addr.sin_port));
+        printf("\n");
+        printf("\n");
      
         // handle client request in a loop (until client terminates):
         handle_client(client_fd);

@@ -10,6 +10,7 @@
 #ifndef __ROOMMANRPC_H__
 #define __ROOMMANRPC_H__
 
+// #include <cstdint>
 #include <stdint.h>
 
 /**
@@ -34,10 +35,10 @@
  */
 
 /** Handler for RPC call of roomman_init() */
-int rpc_call_handle_init(uint8_t* payload, uint16_t msg_id);
+int rpc_call_handle_init(uint8_t* payload, uint16_t msg_id, uint8_t* response);
 
 /** Handler for RPC call of roomman_create_room() */
-int rpc_call_handle_create(uint8_t* payload, uint16_t msg_id);
+int rpc_call_handle_create(uint8_t* payload, uint16_t msg_id, uint8_t* response);
 
 /** Handler for RPC call of roomman_delete_room() */
 int rpc_call_handle_delete(uint8_t* payload, uint16_t msg_id);
