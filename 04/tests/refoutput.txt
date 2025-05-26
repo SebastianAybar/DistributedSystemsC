@@ -1,0 +1,316 @@
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> listing rooms:
+        building (leave blank for all buildings): No rooms matching criteria found
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> creating a new room:
+        building:         room name:         capacity: Room 331 in building BCN with capacity 60 created.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> creating a new room:
+        building:         room name:         capacity: Room 421 in building BCN with capacity 20 created.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> creating a new room:
+        building:         room name:         capacity: Room 232 in building Gebaeude1 with capacity 0 created.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> creating a new room:
+        building:         room name:         capacity: Room Thronsaal in building Schloss with capacity 1 created.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> listing rooms:
+        building (leave blank for all buildings): Building                        Name                            Capacity Reservation
+BCN                             331                                   60        0
+BCN                             421                                   20        0
+Gebaeude1                       232                                   10        0
+Schloss                         Thronsaal                              1        0
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> listing rooms:
+        building (leave blank for all buildings): Building                        Name                            Capacity Reservation
+BCN                             331                                   60        0
+BCN                             421                                   20        0
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> deleting room:
+        building:         room name: Room Thronsaal in building Schloss deleted.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> deleting room:
+        building:         room name: 
+In function roomman_lookup(): Error: the room could not be found
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> updating room capacity:
+        building:         room name:         capacity: Updated room capacity for room 421 in building BCN to 30
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> toggling room reservation:
+        building:         room name: Made reservation for room 331 in building BCN for the default duration of 90 minutes.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> toggling room reservation:
+        building:         room name: Cleared reservation for room 331 in building BCN.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> toggling room reservation:
+        building:         room name: Made reservation for room 421 in building BCN for the default duration of 90 minutes.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> updating room capacity:
+        building:         room name:         capacity: 
+In function roomman_lookup(): Error: the room could not be found
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> listing rooms:
+        building (leave blank for all buildings): No rooms matching criteria found
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> unknown command
+
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> unknown command
+
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> unknown command
+
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> prolonging room reservation:
+        building:         room name:         prolong by: Prolonged reservation for room 331 in building BCN to 50 minutes.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> toggling room reservation:
+        building:         room name: Cleared reservation for room 331 in building BCN.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> listing rooms:
+        building (leave blank for all buildings): No rooms matching criteria found
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> unknown command
+
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> unknown command
+
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> prolonging room reservation:
+        building:         room name:         prolong by: 
+In function roomman_lookup(): Error: the room could not be found
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> deleting room:
+        building:         room name: Room 331 in building BCN deleted.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> deleting room:
+        building:         room name: Room 421 in building BCN deleted.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> deleting room:
+        building:         room name: Room 232 in building Gebaeude1 deleted.
+
+Commands:
+        q                           - quit
+        n                           - create new room
+        d                           - delete a room
+        l                           - list all rooms
+        t                           - toggle the reservation of a room
+        r                           - prolong the room reservation
+        c                           - update the room capacity
+> quit
