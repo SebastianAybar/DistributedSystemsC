@@ -62,83 +62,94 @@ void handle_client(int client_fd)
     //  - receive header
     uint8_t buffer[1024];  // buffer for header and payload
 
-    printf("buffer deklariert: ");
-    for (int i = 0; i <= 50; i++) {
-        printf("%d, ", buffer[i]);
-    }
-    printf("\n");
-    printf("\n");
-    
-    ssize_t bytes_read = read(client_fd, buffer, ROOMMAN_RPC_PROT_HEADER_SIZE);
-    if (bytes_read != ROOMMAN_RPC_PROT_HEADER_SIZE) {
-        perror("read Header failed");
-        return;
-    }
-
-    // header is in buffer now
-    printf("buffer nach dem header eingelesen wurde: ");
-    for (int i = 0; i <= 50; i++) {
-        printf("%d, ", buffer[i]);
-    }
-    printf("\n");
-    printf("\n");
-
-    //  - parse header information
-    uint8_t version = buffer[0];
-    uint8_t flags = buffer[1];
-    uint16_t msg_id = (buffer[2] << 8) | buffer[3];  // Big Endian
-    uint16_t payload_len = (buffer[4] << 8) | buffer[5];
-    uint16_t rpc_call_id = (buffer[6] << 8) | buffer[7];
-
-    printf("version: %d\nflags: %d\nmsg_id: %d\npayload_len: %d\nrpc_call_id: %d\n", version, flags, msg_id, payload_len, rpc_call_id);
-    printf("\n");
-    printf("\n");
-
-    //  - parse payload (function parameters)
-    if (payload_len > 0) {
-        bytes_read = read(client_fd, &buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], payload_len);
-        if (bytes_read != payload_len) {
-            perror("read payload failed");
+    while(1) {
+        printf("buffer deklariert: ");
+        for (int i = 0; i <= 50; i++) {
+            printf("%d, ", buffer[i]);
+        }
+        printf("\n");
+        printf("\n");
+        
+        ssize_t bytes_read = read(client_fd, buffer, ROOMMAN_RPC_PROT_HEADER_SIZE);
+        if (bytes_read != ROOMMAN_RPC_PROT_HEADER_SIZE) {
+            perror("read Header failed");
             return;
         }
+
+        // header is in buffer now
+        printf("buffer nach dem header eingelesen wurde: ");
+        for (int i = 0; i <= 50; i++) {
+            printf("%d, ", buffer[i]);
+        }
+        printf("\n");
+        printf("\n");
+
+        //  - parse header information
+        uint8_t version = buffer[0];
+        uint8_t flags = buffer[1];
+        uint16_t msg_id = (buffer[2] << 8) | buffer[3];  // Big Endian
+        uint16_t payload_len = (buffer[4] << 8) | buffer[5];
+        uint16_t rpc_call_id = (buffer[6] << 8) | buffer[7];
+
+        printf("version: %d\nflags: %d\nmsg_id: %d\npayload_len: %d\nrpc_call_id: %d\n", version, flags, msg_id, payload_len, rpc_call_id);
+        printf("\n");
+        printf("\n");
+
+        //  - parse payload (function parameters)
+        if (payload_len > 0) {
+            bytes_read = read(client_fd, &buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], payload_len);
+            if (bytes_read != payload_len) {
+                perror("read payload failed");
+                return;
+            }
+        }
+
+        // payload as well in the buffer now
+        printf("buffer mit header und payload: ");
+        for (int i = 0; i <= 50 +  payload_len; i++) {
+            printf("%d, ", buffer[i]);
+        }
+        printf("\n");
+        printf("\n");
+
+
+
+        //  - prepare and send response
+        uint8_t response[1024];
+        int response_size = 0;
+        
+        printf("Handling RPC Call ID: 0x%04X\n", rpc_call_id);
+        switch (rpc_call_id) 
+        {
+            case ROOMMAN_RPC_FUNCID_INIT:
+                printf("Calling INIT handler\n");
+                response_size = rpc_call_handle_init(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
+                break;
+            case ROOMMAN_RPC_FUNCID_CREATE:
+                printf("Calling CREATE handler\n");
+                response_size = rpc_call_handle_create(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
+                break;
+            default:
+                printf("Unbekannte RPC-Funktions-ID: %d\n", rpc_call_id);
+                return;
+        }
+
+        printf("Sending response (%d bytes): ", response_size);
+        for (int i = 0; i < response_size; i++) {
+            printf("%02X ", response[i]);
+        }
+        printf("\n");
+
+        if (response_size > 0) {
+            write(client_fd, response, response_size);
+        } else {
+            perror("write failed\n");
+        }
+
+        // close(client_fd);
+        // printf("Client disconnected.\n");
     }
-
-    // payload as well in the buffer now
-    printf("buffer mit header und payload: ");
-    for (int i = 0; i <= 50 +  payload_len; i++) {
-        printf("%d, ", buffer[i]);
-    }
-    printf("\n");
-    printf("\n");
-
-
-
-    //  - prepare and send response
-    uint8_t response[1024];
-    int response_size = 0;
-    
-    switch (rpc_call_id) 
-    {
-        case ROOMMAN_RPC_FUNCID_INIT:
-            response_size = rpc_call_handle_init(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
-            break;
-        case ROOMMAN_RPC_FUNCID_CREATE:
-            response_size = rpc_call_handle_create(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
-            break;
-        default:
-            printf("Unbekannte RPC-Funktions-ID: %d\n", rpc_call_id);
-            return;
-    }
-
-    printf("Sending response (%d bytes): ", response_size);
-    for (int i = 0; i < response_size; i++) {
-        printf("%02X ", response[i]);
-    }
-    printf("\n");
-
-    if (response_size > 0) {
-        write(client_fd, response, response_size);
-    }
+    close(client_fd);
 }
 
 int start_server(char *ipaddr, unsigned long port)
@@ -191,12 +202,14 @@ int start_server(char *ipaddr, unsigned long port)
 
 
     // -------- loop for new connections --------------
+    int client_fd;
     while (1) {
         // accept client request
         struct sockaddr_in client_addr;
         socklen_t client_addr_len = sizeof(client_addr);
         // accept the queued requests from server_fd and writes automtically the client data in client_addr
-        int client_fd = accept(server_fd, (struct sockaddr*)&client_addr, &client_addr_len);
+        client_fd = accept(server_fd, (struct sockaddr*)&client_addr, &client_addr_len);
+        printf("acceptet request\n");
     
         if (client_fd < 0) {
             perror("accept failed");
@@ -217,12 +230,10 @@ int start_server(char *ipaddr, unsigned long port)
         //  - parse header information
         //  - parse payload (function parameters)
         //  - prepare and send response
-
-        close(client_fd);
+        // close(client_fd);
     }
-
-    close(server_fd);
-
+    // close(client_fd);
+    // close(server_fd);
     return 0;
 }
 

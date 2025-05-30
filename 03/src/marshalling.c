@@ -39,9 +39,7 @@ int rpc_encode_uint32(uint8_t* buffer, uint32_t data)
 
 int rpc_encode_sstring(uint8_t* buffer, char* str, size_t size)
 {
-    strncpy(str, (char*)buffer, size);
-    str[size] = '\0';  // Null-Terminierung
-    return size;
+    return 0;
 }
 
 int rpc_decode_octet(uint8_t* buffer, uint8_t* data)
@@ -73,5 +71,24 @@ int rpc_decode_uint32(uint8_t* buffer, uint32_t* data)
 
 int rpc_decode_sstring(uint8_t* buffer, char* str, size_t size)
 {
-    return 0;
+    memcpy(str, buffer, size);  // Kopiere genau 32 Bytes
+    str[size] = '\0';           // Nullterminierung
+    return size;   
+    //// Kopiere den String in den Buffer
+    // size_t str_len = strlen(str);
+    
+    // // Sicherstellen, dass der String nicht zu lang ist
+    // if (str_len > size) {
+    //     return -1; // Fehler: String zu lang
+    // }
+
+    // // String kopieren (inkl. Null-Terminator)
+    // memcpy(buffer, str, str_len);
+    
+    // // Rest mit Null-Bytes auffüllen (Padding)
+    // if (str_len < size) {
+    //     memset(buffer + str_len, 0, size - str_len);
+    // }
+    
+    // return size; // Anzahl der geschriebenen Bytes (immer 'size')
 }
