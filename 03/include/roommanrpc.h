@@ -11,6 +11,8 @@
 #define __ROOMMANRPC_H__
 
 // #include <cstdint>
+// #include <cstdint>
+// #include <cstdint>
 #include <stdint.h>
 
 /**
@@ -50,10 +52,10 @@ int rpc_call_handle_update(uint8_t* payload, uint16_t msg_id);
 int rpc_call_handle_lookup(uint8_t* payload, uint16_t msg_id);
 
 /** Handler for RPC call of roomman_readentry() */
-int rpc_call_handle_readentry(uint8_t* payload, uint16_t msg_id);
+int rpc_call_handle_readentry(uint8_t* payload, uint16_t msg_id, uint8_t* response);
 
 /** Handler for RPC call of roomman_directory() */
-int rpc_call_handle_directory(uint8_t* payload, uint16_t msg_id);
+int rpc_call_handle_directory(uint8_t* payload, uint16_t msg_id, uint8_t* response);
 
 /** @} */
 

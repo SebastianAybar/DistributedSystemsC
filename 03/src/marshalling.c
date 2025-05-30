@@ -39,7 +39,18 @@ int rpc_encode_uint32(uint8_t* buffer, uint32_t data)
 
 int rpc_encode_sstring(uint8_t* buffer, char* str, size_t size)
 {
-    return 0;
+    // 1. Stringlänge begrenzen und Nullterminierung sicherstellen
+    size_t str_len = strnlen(str, size);
+    
+    // 2. Stringinhalt kopieren (inkl. Nullbyte)
+    memcpy(buffer, str, str_len);
+    
+    // 3. Rest mit Nullbytes auffüllen (Padding)
+    if (str_len < size) {
+        memset(buffer + str_len, 0, size - str_len);
+    }
+    
+    return size; // Immer 'size' Bytes geschrieben
 }
 
 int rpc_decode_octet(uint8_t* buffer, uint8_t* data)

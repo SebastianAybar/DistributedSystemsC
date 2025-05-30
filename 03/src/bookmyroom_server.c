@@ -129,6 +129,14 @@ void handle_client(int client_fd)
                 printf("Calling CREATE handler\n");
                 response_size = rpc_call_handle_create(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
                 break;
+            case ROOMMAN_RPC_FUNCID_DIRECTORY:
+                printf("Calling LIST handler\n");
+                response_size = rpc_call_handle_directory(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
+                break;
+            case ROOMMAN_RPC_FUNCID_READENTRY:
+                printf("Calling READENTRY handler\n");
+                response_size = rpc_call_handle_readentry(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
+                break;
             default:
                 printf("Unbekannte RPC-Funktions-ID: %d\n", rpc_call_id);
                 return;

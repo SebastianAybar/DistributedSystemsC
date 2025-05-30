@@ -125,22 +125,94 @@ int rpc_call_handle_lookup(uint8_t* payload, uint16_t msg_id)
     return 0;
 }
 
-int rpc_call_handle_readentry(uint8_t* payload, uint16_t msg_id)
-{
-    // decode payload (function parameters)
+int rpc_call_handle_readentry(uint8_t* payload, uint16_t msg_id, uint8_t* response) {
+    // 1. Payload dekodieren (Raum-ID)
+    roomman_id_t room_id;
+    uint8_t* decode_ptr = payload;
+    decode_ptr += rpc_decode_int32(decode_ptr, &room_id);  // 4 Bytes lesen
 
-    // call lib function
+    // 2. Lib-Funktion aufrufen
+    char building[ROOMMAN_MAX_NAME + 1] = {0};
+    char room[ROOMMAN_MAX_NAME + 1] = {0};
+    uint16_t capacity;
+    uint32_t reserved_for;
+    
+    roomman_result_t result = roomman_readentry(
+        room_id, building, room, &capacity, &reserved_for
+    );
 
-    // return response size
-    return 0;
+    // 3. Response-Header bauen
+    uint8_t* resp_ptr = response;
+    *resp_ptr++ = ROOMMAN_RPC_PROT_VERSION;
+    *resp_ptr++ = (result < 0) ? (ROOMMAN_RPC_MASK_FLAG_RESPONSE | ROOMMAN_RPC_MASK_FLAG_ERROR) 
+                              : ROOMMAN_RPC_MASK_FLAG_RESPONSE;
+    *resp_ptr++ = (msg_id >> 8) & 0xFF;
+    *resp_ptr++ = msg_id & 0xFF;
+    *resp_ptr++ = 0x00;  // Payload-Länge (wird später aktualisiert)
+    *resp_ptr++ = 0x00;
+    *resp_ptr++ = (ROOMMAN_RPC_FUNCID_READENTRY >> 8) & 0xFF;
+    *resp_ptr++ = ROOMMAN_RPC_FUNCID_READENTRY & 0xFF;
+
+    // 4. Payload bauen (72 Bytes)
+    if (result >= 0) {
+        // Erfolg: Daten schreiben
+        resp_ptr += rpc_encode_int16(resp_ptr, result);           // 2 Bytes (Erfolgscode)
+        resp_ptr += rpc_encode_sstring(resp_ptr, building, 32);   // 32 Bytes
+        resp_ptr += rpc_encode_sstring(resp_ptr, room, 32);       // 32 Bytes
+        resp_ptr += rpc_encode_uint16(resp_ptr, capacity);        // 2 Bytes
+        resp_ptr += rpc_encode_uint32(resp_ptr, reserved_for);    // 4 Bytes
+    } else {
+        // Fehler: Nur Fehlercode zurückgeben
+        resp_ptr += rpc_encode_int16(resp_ptr, result);           // 2 Bytes
+    }
+
+    // 5. Payload-Länge im Header aktualisieren (2 Bytes)
+    uint16_t payload_len = resp_ptr - (response + 8);
+    response[4] = (payload_len >> 8) & 0xFF;
+    response[5] = payload_len & 0xFF;
+
+    return resp_ptr - response;
 }
 
-int rpc_call_handle_directory(uint8_t* payload, uint16_t msg_id)
+int rpc_call_handle_directory(uint8_t* payload, uint16_t msg_id, uint8_t* response)
 {
-    // decode payload (function parameters)
+    int32_t fdptr = -1;
+    char building_filter[ROOMMAN_MAX_NAME+1] = {0};
+    char room_filter[ROOMMAN_MAX_NAME+1] = {0};
+    
+    // Payload dekodieren (Building/Room-Filter)
+    uint8_t* decode_ptr = payload;
+    decode_ptr += rpc_decode_sstring(decode_ptr, building_filter, ROOMMAN_MAX_NAME);
+    decode_ptr += rpc_decode_sstring(decode_ptr, room_filter, ROOMMAN_MAX_NAME);
+    
+    // Header erstellen
+    uint8_t* resp_ptr = response;
+    *resp_ptr++ = ROOMMAN_RPC_PROT_VERSION;
+    *resp_ptr++ = ROOMMAN_RPC_MASK_FLAG_RESPONSE;
+    *resp_ptr++ = (msg_id >> 8) & 0xFF;
+    *resp_ptr++ = msg_id & 0xFF;
+    *resp_ptr++ = 0x00; // Payload-Länge wird später gesetzt
+    *resp_ptr++ = 0x00;
+    *resp_ptr++ = (ROOMMAN_RPC_FUNCID_DIRECTORY >> 8) & 0xFF;
+    *resp_ptr++ = ROOMMAN_RPC_FUNCID_DIRECTORY & 0xFF;
 
-    // call lib function
+    // Raumliste sammeln
+    uint8_t* payload_start = resp_ptr;
+    while(1) {
+        roomman_id_t rid = roomman_directory(&fdptr, 
+                                             building_filter[0] ? building_filter : NULL, 
+                                             room_filter[0] ? room_filter : NULL);
+        
+        if(rid < 0) break; // Ende oder Fehler
+        
+        // Raum-ID zur Antwort hinzufügen
+        resp_ptr += rpc_encode_int32(resp_ptr, rid);
+    }
 
-    // return response size
-    return 0;
+    // Payload-Länge aktualisieren
+    uint16_t payload_len = resp_ptr - payload_start;
+    response[4] = (payload_len >> 8) & 0xFF;
+    response[5] = payload_len & 0xFF;
+
+    return (resp_ptr - response);
 }

@@ -63,9 +63,7 @@ void roomman_list_all() {
 			   rm.reserved_for ? "Yes" : "No",
 			   remaining_min);
     }
-
-
-
+	
     close(fd);
 }
 
