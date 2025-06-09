@@ -6,12 +6,12 @@ Name: Aybar                         Your points -------------.
                                                            v    v
 
 1    General
-     Parsing of command line arguments                     3 /  0
-     Print qualified error messages                        2 /  0
+     Parsing of command line arguments                     3 /  2
+     Print qualified error messages                        2 /  2
 
 1.1  List all rooms 
      Database iteration                                    3 /  0
-     Formatted output                                      2 /  0
+     Formatted output                                      2 /  1
 
 1.2  List rooms from one building
      Filter rooms                                          1 /  0
@@ -20,27 +20,43 @@ Name: Aybar                         Your points -------------.
 
 1.4  Passing capacity via the command line                 1 /  0
 
-1.5  Update room capacity                                  2 /  0
+1.5  Update room capacity                                  2 /  1
 
 1.6  Toggle room reservation
-     Check current reservation status                      1 /  0
-     Toggle reservation status                             2 /  0
+     Check current reservation status                      1 /  1
+     Toggle reservation status                             2 /  2
 
-1.7  Prolong room reservation duration                     1 /  0
+1.7  Prolong room reservation duration                     1 /  1
 
-1.8  Delete room                                           1 /  0
+1.8  Delete room                                           1 /  1
 
-Deductions for missing return code handling               -3 /  0
-Deductions for compiler warnings                          -3 /  0
-Deductions for bad readability                            -3 /  0
+Deductions for commit messages                            -3 /  0
+Deductions for missing return code handling               -3 / -0.5
+Deductions for compiler warnings                          -3 / -1
+Deductions for bad readability                            -3 / -1
 
-Total points:                                             20 /  0 
+Total points:                                             20 / 9.5
 
+* Your room listing does not use the library functions.
+* updating the room capacity reset room reservation
 
 Commit messages:
 
+* Split up your commits and use meaningful commit messages.
+* Use rebase instead of merge.
+
 Compiler warning:
+
+src/bookmyroom.c:17:10: fatal error: roommandef.h: No such file or directory
+   17 | #include "roommandef.h"
+      |          ^~~~~~~~~~~~~~
 
 Return code handling:
 
+* Your code does not check whether numerical arguments contain only digits.
+* The return value of roomman_delete() is not checked.
+
 Coding-Style:
+
+* remove dead code
+* your main function is way too long
