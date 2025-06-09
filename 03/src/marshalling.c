@@ -20,7 +20,9 @@ int rpc_encode_int16(uint8_t* buffer, int16_t data)
 
 int rpc_encode_uint16(uint8_t* buffer, uint16_t data)
 {
-	return 0;
+    buffer[0] = (data >> 8) & 0xFF;  // High-Byte
+    buffer[1] = data & 0xFF;         // Low-Byte
+    return 2;  // Anzahl geschriebener Bytes
 }
 
 int rpc_encode_int32(uint8_t* buffer, int32_t data)
@@ -72,7 +74,8 @@ int rpc_decode_uint16(uint8_t* buffer, uint16_t* data)
 
 int rpc_decode_int32(uint8_t* buffer, int32_t* data)
 {
-	return 0;
+	*data = (buffer[0] << 24) | (buffer[1] << 16) | (buffer[2] << 8) | (buffer[3]);
+    return 4; // Anzahl der gelesenen Bytes
 }
 
 int rpc_decode_uint32(uint8_t* buffer, uint32_t* data)
@@ -82,24 +85,8 @@ int rpc_decode_uint32(uint8_t* buffer, uint32_t* data)
 
 int rpc_decode_sstring(uint8_t* buffer, char* str, size_t size)
 {
-    memcpy(str, buffer, size);  // Kopiere genau 32 Bytes
-    str[size] = '\0';           // Nullterminierung
-    return size;   
-    //// Kopiere den String in den Buffer
-    // size_t str_len = strlen(str);
-    
-    // // Sicherstellen, dass der String nicht zu lang ist
-    // if (str_len > size) {
-    //     return -1; // Fehler: String zu lang
-    // }
-
-    // // String kopieren (inkl. Null-Terminator)
-    // memcpy(buffer, str, str_len);
-    
-    // // Rest mit Null-Bytes auffüllen (Padding)
-    // if (str_len < size) {
-    //     memset(buffer + str_len, 0, size - str_len);
-    // }
-    
-    // return size; // Anzahl der geschriebenen Bytes (immer 'size')
+    // Kopiere maximal `size` Bytes und erzwinge Nullterminierung
+    strncpy(str, (char*)buffer, size);
+    str[size-1] = '\0';  // Sicherstellen, dass der String terminiert ist
+    return size;
 }

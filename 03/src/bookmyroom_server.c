@@ -70,10 +70,15 @@ void handle_client(int client_fd)
         printf("\n");
         printf("\n");
         
+        printf("Waiting for new request...\n");    // ← GEÄNDERT: Bessere Debug-Ausgabe
         ssize_t bytes_read = read(client_fd, buffer, ROOMMAN_RPC_PROT_HEADER_SIZE);
+        if (bytes_read == 0) {                     // ← NEU: Prüfung auf geschlossene Verbindung
+            printf("Client disconnected.\n");
+            break;
+        }
         if (bytes_read != ROOMMAN_RPC_PROT_HEADER_SIZE) {
             perror("read Header failed");
-            return;
+            break;
         }
 
         // header is in buffer now
@@ -100,7 +105,7 @@ void handle_client(int client_fd)
             bytes_read = read(client_fd, &buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], payload_len);
             if (bytes_read != payload_len) {
                 perror("read payload failed");
-                return;
+                break;
             }
         }
 
@@ -130,7 +135,7 @@ void handle_client(int client_fd)
                 response_size = rpc_call_handle_create(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
                 break;
             case ROOMMAN_RPC_FUNCID_DIRECTORY:
-                printf("Calling LIST handler\n");
+                printf("Calling DIRECTORY handler\n");
                 response_size = rpc_call_handle_directory(&buffer[ROOMMAN_RPC_PROT_HEADER_SIZE], msg_id, response);
                 break;
             case ROOMMAN_RPC_FUNCID_READENTRY:
@@ -139,7 +144,7 @@ void handle_client(int client_fd)
                 break;
             default:
                 printf("Unbekannte RPC-Funktions-ID: %d\n", rpc_call_id);
-                return;
+                break;
         }
 
         printf("Sending response (%d bytes): ", response_size);
@@ -148,10 +153,14 @@ void handle_client(int client_fd)
         }
         printf("\n");
 
-        if (response_size > 0) {
-            write(client_fd, response, response_size);
+            if (response_size > 0) {
+                ssize_t written = write(client_fd, response, response_size);
+            if (written != response_size) {
+                perror("write failed");
+                break;
+            }
         } else {
-            perror("write failed\n");
+            printf("No response to send\n");
         }
 
         // close(client_fd);
