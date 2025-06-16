@@ -109,6 +109,8 @@ Commands:
         c                           - update the room capacity
 > deleting room:
         building:         room name: 
+In function roomman_lookup(): Error: the room could not be found
+
 Commands:
         q                           - quit
         n                           - create new room
@@ -163,6 +165,8 @@ Commands:
         c                           - update the room capacity
 > updating room capacity:
         building:         room name:         capacity: 
+In function roomman_lookup(): Error: the room could not be found
+
 Commands:
         q                           - quit
         n                           - create new room
@@ -272,6 +276,8 @@ Commands:
         c                           - update the room capacity
 > prolonging room reservation:
         building:         room name:         prolong by: 
+In function roomman_lookup(): Error: the room could not be found
+
 Commands:
         q                           - quit
         n                           - create new room
