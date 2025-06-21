@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title></title>
+<meta name="generator" content="md2html">
+</head>
+<body>
+<h1>Basics</h1>
+<p>In a REST API services are represented as resources. These resources can be addressed via URIs. Instead of calling a
+specific function or encoding information into packets, standard HTTP methods are called in order to manipulate the
+resources.</p>
+<p>The payload shall be encoded as utf-8 text, i.e., content type &quot;txt/plain&quot;</p>
+<p>Responses may contain different media types, like plain text or JSON.</p>
+<p>The following referenced URIs are relative to the basic URL, for example, <a href="http://localhost:8080/">http://localhost:8080/</a></p>
+<h1>Version</h1>
+<p>The current version of the RESTRoomman server can be assessed via the following resource:</p>
+<p><code>version</code></p>
+<h2>HTTP GET</h2>
+<h3>Example</h3>
+<pre><code>GET http://localhost:8080/version
+</code></pre>
+<p>Returns a plain text response:</p>
+<pre><code>2025-06-20-1
+</code></pre>
+
+<h1>Documentation</h1>
+The documentation of all resources can be found on the <a href="/docs">web server</a> itself.
+
+<h1>Status Codes</h1>
+<p>The REST server will replay with an HTTP status code which may contain a payload as well.</p>
+<pre><code>200 – OK – Everything is working
+
+201 - OK - New resource has been created
+204 - OK - The resource was successfully deleted
+
+400 - Bad Request - The request was invalid or cannot be served.
+403 - Forbidden - The server anderstood the request, but is refusing it or the access is not allowed.
+404 - Not found - There is no resource behind the URI.
+
+500 - Internal Server Error - Something went terrible wrong.
+</code></pre>
+<p>Check also <a href="http://http.cat">http.cat</a></p>
+</body>
+</html>

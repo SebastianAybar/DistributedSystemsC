@@ -7,3 +7,6 @@
 [submodule "04/libsrc"]
 	path = 04/libsrc
 	url = https://gitlab.informatik.fb2.frankfurt-university.de/hahm/room-management-library.git
+[submodule "05/restserver/roomman"]
+	path = 05/restserver/roomman
+	url = https://gitlab.informatik.fb2.frankfurt-university.de/hahm/room-management-library.git

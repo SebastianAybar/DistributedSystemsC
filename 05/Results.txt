@@ -1,0 +1,34 @@
+Results Sheet 5
+
+Name: Aybar                         
+                                    Your points -------------.
+                                    possible points  ----.    \
+                                                          \    \
+                                                           v    v
+1   REST client 
+    General program logic and state                        5 /  0
+    Prepare URI                                            2 /  0
+    HTTP GET request                                       1 /  0
+    HTTP POST request                                      3 /  0
+    HTTP PUT request                                       1 /  0
+    HTTP DELETE request                                    1 /  0
+    Check for HTTP status code in response                 2 /  0
+    Parse response correctly                               2 /  0
+    Create valid certificate signing request               1 /  0
+    Check certificate validity                             1 /  0
+    Enable encryption                                      1 /  0
+
+Bonus:
+    No memory leaks                                        2 /  0
+
+Deductions for missing return code handling               -3 /  0
+Deductions for compiler warnings                          -3 /  0
+Deductions for bad readability                            -3 /  0
+
+Total points:                                             20 /  0 
+
+Compiler warning:
+
+Return code handling:
+
+Coding-Style:
