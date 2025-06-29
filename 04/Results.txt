@@ -1,36 +1,44 @@
 Results Sheet 4
 
-Name: FIXME                         Your points -------------.
+Name: Aybar                         Your points -------------.
                                     possible points  ----.    \
                                                           \    \
                                                            v    v
 
 1    General
-     Create interface definition                           4 /  0
-     Autogenerate stubs and header                         1 /  0
-     Implement client code                                 3 /  0
-     Implement server code                                 2 /  0
+     Create interface definition                           4 /  4
+     Autogenerate stubs and header                         1 /  1
+     Implement client code                                 3 /  3
+     Implement server code                                 2 /  2
 
-     Handle init RPC                                       1 /  0
-     Handle create RPC                                     1 /  0
-     Handle delete RPC                                     1 /  0
-     Handle update RPCs                                    2 /  0 
-     Handle lookup RPC                                     1 /  0 
-     Handle readentry RPC                                  2 /  0 
-     Handle directory RPC                                  2 /  0 
+     Handle init RPC                                       1 /  1
+     Handle create RPC                                     1 /  1
+     Handle delete RPC                                     1 /  1
+     Handle update RPCs                                    2 /  2 
+     Handle lookup RPC                                     1 /  1 
+     Handle readentry RPC                                  2 /  2 
+     Handle directory RPC                                  2 /  2 
      
 
-Deductions for missing return code handling               -3 /  0
+Deductions for missing return code handling               -3 / -1
 Deductions for compiler warnings                          -3 /  0
 Deductions for bad readability                            -3 /  0
 Deductions for bad commit messages                        -3 /  0
 
-Total points:                                             20 /  0 
+Total points:                                             20 / 19 
 
 Compiler warning:
 
+* okay
+
 Return code handling:
+
+* the return code of strdup() needs to be checked
 
 Coding-Style:
 
+* good
+
 Commit messages:
+
+* try to be a bit more descriptive
