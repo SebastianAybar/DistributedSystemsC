@@ -100,9 +100,9 @@ async def roomman_init(
     Initialized roommanager database
     """
     reset_value = reset if reset is not None else body.reset if body is not None else False
-    if not default_capacity and body is not None and body.default_capacity is not None:
+    if default_capacity is None and body is not None and body.default_capacity is not None:
         default_capacity = body.default_capacity
-    if not default_capacity:
+    if default_capacity is None:
         default_capacity = 20
     result = roomman.init(reset_value, default_capacity)
     if result < 0:
@@ -184,14 +184,14 @@ def create_room(
     """
     Create a new room in roommanager database
     """
-    if not name and (not body or not body.name):
+    if name is None and (body is None or body.name is None):
         raise HTTPException(400, "Room name must be specified")
     room_name = name or body.name
-    if not capacity:
+    if capacity is None:
         if body is not None and body.capacity is not None:
             capacity = body.capacity
-    if not capacity:
-        capacity = 20
+    if capacity is None:
+        capacity = 0
     result = roomman.create_room(building_name, room_name, capacity)
     check_error(result)
     response.headers["Location"] = f"{str(request.base_url)[:-1]}{request.url.path}"
@@ -235,15 +235,15 @@ def update_room(
 
     entry = roomman.readentry(room_id)
 
-    if not capacity:
+    if capacity is None:
         if body is not None and body.capacity is not None:
             capacity = body.capacity
-    if not capacity:
+    if capacity is None:
         capacity = entry[3]
-    if not reservation_duration:
+    if reservation_duration is None:
         if body is not None and body.reservation_duration is not None:
             reservation_duration = body.reservation_duration
-    if not reservation_duration:
+    if reservation_duration is None:
         reservation_duration = entry[4]
 
     result = roomman.update(room_id, capacity, reservation_duration)
