@@ -25,8 +25,7 @@ roomman_init_1(init_args *argp, CLIENT *clnt)
 	return (&clnt_res);
 }
 
-roomman_id_t *
-roomman_create_room_1(create_room_args *argp, CLIENT *clnt)
+roomman_id_t * roomman_create_room_1(create_room_args *argp, CLIENT *clnt)
 {
 	static roomman_id_t clnt_res;
 

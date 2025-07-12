@@ -15,8 +15,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-roomman_result_t *
-roomman_init_1_svc(init_args *argp, struct svc_req *rqstp)
+roomman_result_t *roomman_init_1_svc(init_args *argp, struct svc_req *rqstp)
 {
     static roomman_result_t result;
     
@@ -26,8 +25,7 @@ roomman_init_1_svc(init_args *argp, struct svc_req *rqstp)
     return &result;
 }
 
-roomman_id_t *
-roomman_create_room_1_svc(create_room_args *argp, struct svc_req *rqstp)
+roomman_id_t *roomman_create_room_1_svc(create_room_args *argp, struct svc_req *rqstp)
 {
     static roomman_id_t result;
     
@@ -41,8 +39,7 @@ roomman_create_room_1_svc(create_room_args *argp, struct svc_req *rqstp)
     return &result;
 }
 
-roomman_result_t *
-roomman_delete_room_1_svc(roomman_id_t *argp, struct svc_req *rqstp)
+roomman_result_t *roomman_delete_room_1_svc(roomman_id_t *argp, struct svc_req *rqstp)
 {
     static roomman_result_t result;
     
@@ -52,8 +49,7 @@ roomman_delete_room_1_svc(roomman_id_t *argp, struct svc_req *rqstp)
     return &result;
 }
 
-roomman_result_t *
-roomman_update_1_svc(update_args *argp, struct svc_req *rqstp)
+roomman_result_t *roomman_update_1_svc(update_args *argp, struct svc_req *rqstp)
 {
     static roomman_result_t result;
     
@@ -63,8 +59,7 @@ roomman_update_1_svc(update_args *argp, struct svc_req *rqstp)
     return &result;
 }
 
-room_info *
-roomman_readentry_1_svc(roomman_id_t *argp, struct svc_req *rqstp)
+room_info *roomman_readentry_1_svc(roomman_id_t *argp, struct svc_req *rqstp)
 {
     static room_info result;
     static char building[ROOMMAN_MAX_NAME + 1];
@@ -98,8 +93,7 @@ roomman_readentry_1_svc(roomman_id_t *argp, struct svc_req *rqstp)
     return &result;
 }
 
-roomman_id_t *
-roomman_lookup_1_svc(lookup_args *argp, struct svc_req *rqstp)
+roomman_id_t *roomman_lookup_1_svc(lookup_args *argp, struct svc_req *rqstp)
 {
     static roomman_id_t result;
     
@@ -113,8 +107,7 @@ roomman_lookup_1_svc(lookup_args *argp, struct svc_req *rqstp)
     return &result;
 }
 
-directory_result *
-roomman_directory_1_svc(directory_args *argp, struct svc_req *rqstp)
+directory_result *roomman_directory_1_svc(directory_args *argp, struct svc_req *rqstp)
 {
     static directory_result result;
     static int32_t fd_state;
